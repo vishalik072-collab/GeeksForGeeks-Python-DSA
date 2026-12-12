@@ -1,0 +1,21 @@
+class Solution:
+    def areAnagrams(self, s1, s2):
+       freq = {}
+
+       for ch in s1:
+           if ch in freq:
+               freq[ch] += 1
+           else:
+               freq[ch] = 1
+
+       for ch in s2:
+           if ch in freq:
+               freq[ch] -= 1
+           else:
+               return False
+
+       for ch in freq:
+           if freq[ch] != 0:
+               return False
+
+       return True
