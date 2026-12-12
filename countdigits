@@ -1,0 +1,4 @@
+class Solution:
+    def countDigits(self, n: int) -> int:
+        s=str(n)
+        return len(s)
