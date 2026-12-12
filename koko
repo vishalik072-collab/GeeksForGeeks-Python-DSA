@@ -1,0 +1,15 @@
+class Solution:
+    def kokoEat(self, arr, k):
+        low=1
+        high=max(arr)
+        while low<=high:
+            mid=(low+high)//2
+            h=0
+            for p in arr:
+                h+=(p+mid-1)//mid
+            if h<=k:
+                ans=mid
+                high=mid-1
+            else:
+                low=mid+1
+        return ans
