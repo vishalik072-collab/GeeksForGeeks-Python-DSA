@@ -1,0 +1,12 @@
+class Solution:
+    def intersect(self, a, b):
+        seen = set(a)
+        result = []
+
+        for num in b:
+            if num in seen:
+                result.append(num)
+                seen.remove(num)
+
+        return result
+        
