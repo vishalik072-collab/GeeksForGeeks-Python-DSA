@@ -1,0 +1,14 @@
+class Solution:
+    def quadraticProbing(self, arr, m):
+        hash_table = [-1] * m
+        for num in arr:
+            h = num % m
+            for i in range(m):
+                index = (h + i * i) % m
+                if hash_table[index] == num:
+                    break
+                if hash_table[index] == -1:
+                    hash_table[index] = num
+                    break
+        return hash_table
+    
