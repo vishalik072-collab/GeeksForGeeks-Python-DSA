@@ -1,0 +1,13 @@
+class Solution:
+    def linearProbing(self, arr, m):
+        hash_table = [-1] * m
+        for num in arr:
+            index = num % m
+            for j in range(m):
+                if hash_table[index] == num:
+                    break
+                if hash_table[index] == -1:
+                    hash_table[index] = num
+                    break
+                index = (index + 1) % m
+        return hash_table
