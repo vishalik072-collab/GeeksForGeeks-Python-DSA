@@ -1,0 +1,25 @@
+class Solution:
+    def minDaysBloom(self, arr, k, m):
+        if m*k >len(arr):
+            return -1
+        low=min(arr)
+        high=max(arr)
+        while low<=high:
+            mid=(low+high)//2
+            f=0
+            b=0
+            for i in arr:
+                if i<=mid:
+                    f+=1
+                    if f==k:
+                        b+=1
+                        f=0
+                else:
+                    f=0
+            if b>=m:
+                ans=mid
+                high=mid-1
+            else:
+                low=mid+1
+        return ans
+            
