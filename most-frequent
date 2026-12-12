@@ -1,0 +1,22 @@
+class Solution:
+    def mostFreqEle(self, arr):
+        freq = {}
+
+        for num in arr:
+            if num in freq:
+                freq[num] += 1
+            else:
+                freq[num] = 1
+
+        max_freq = 0
+        answer = 0
+
+        for num in freq:
+            if freq[num] > max_freq:
+                max_freq = freq[num]
+                answer = num
+
+            elif freq[num] == max_freq:
+                answer = max(answer, num)
+
+        return answer
