@@ -1,0 +1,3 @@
+class Solution:
+    def towerOfHanoi(self, n: int, fromm: int, to: int, aux: int) -> int:
+        return(1<<n)-1
