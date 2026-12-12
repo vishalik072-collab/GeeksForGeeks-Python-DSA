@@ -1,0 +1,25 @@
+class Solution:
+    def single(self, arr):
+        n=len(arr)
+        if n==1:
+            return arr[0]
+        elif arr[0]!=arr[1]:
+            return arr[0]
+        
+        elif arr[n-1]!=arr[n-2]:
+            return arr[n-1]
+        l=0
+        h=n-1
+        while(l<=h):
+            m=(l+h)//2
+            if arr[m]!=arr[m-1] and arr[m]!=arr[m+1]:
+                return arr[m]
+            if arr[m]==arr[m-1]:
+                m-=1
+            if m%2==1:
+                h=m-1
+            else:
+                l=m+2
+        return -1
+    
+        
