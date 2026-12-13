@@ -1,0 +1,27 @@
+class Solution:
+    def findPages(self, arr, k):
+        n = len(arr)
+        if n < k:
+            return -1
+
+        def canPlace(pages):
+            page = 0
+            student = 1
+            for i in range(0,len(arr)):
+                if page + arr[i] <= pages:
+                    page += arr[i]
+                else:
+                    student += 1
+                    page = arr[i]
+
+            return student <= k
+
+        low = max(arr)
+        high = sum(arr)
+        while low<=high:
+            mid=(low+high)//2
+            if canPlace(mid):
+               high=mid-1
+            else:
+               low=mid+1
+        return low
