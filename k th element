@@ -1,0 +1,5 @@
+class Solution:
+    def kthElement(self, a, b, k):
+        a=a+b
+        a.sort()
+        return a[k-1]
