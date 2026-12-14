@@ -1,0 +1,7 @@
+class Solution:
+    def medianOf2(self, a: list[int], b: list[int]) -> float:
+        a=a+b
+        a.sort()
+        if len(a)%2==1:
+            return a(len(a)//2)
+        return (a[len(a)//2-1]+a[len(a)//2])/2
