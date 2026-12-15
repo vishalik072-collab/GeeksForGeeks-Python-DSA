@@ -1,0 +1,17 @@
+""" Structure of Linked List Node
+class Node:
+    def __init__(self, val):
+        self.data = val
+        self.next = None
+"""
+
+class Solution:
+    def reverseList(self, head):
+        prev=None
+        current=head
+        while current is not None:
+            new_node=current.next
+            current.next=prev
+            prev=current
+            current =new_node
+        return prev
