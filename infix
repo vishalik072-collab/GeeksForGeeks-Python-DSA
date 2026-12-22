@@ -1,0 +1,37 @@
+class Solution:
+	def evaluateInfix(self, arr):
+		#Code here
+		values=[]
+		operators=[]
+		priority={
+		    '+':1,
+		    '-':1,
+		    '*':2,
+		    '/':2,
+		    '^':3
+		}
+	    def calculate():
+		    b=values.pop()
+		    a=values.pop()
+		    op=operators.pop()
+		    if op=="+":
+		        values.append(a+b)
+		    elif op=="-":
+		        values.append(a-b)
+		    elif op=="*":
+		        values.append(a*b)
+		    elif op=="/":
+		        values.append(a//b)
+		    elif op=="^":
+		        values.append(a**b)
+	    for ch in arr:
+	       if ch not in priority:
+	           values.append(int(ch))
+	       else:
+	           while (operators and(priority[operators[-1]]>priority[ch]or(priority[operators[-1]]==priority[ch] and ch!='^'))):
+	               calculate()
+	           operators.append(ch)
+	    while operators:
+	       calculate()
+	       
+	    return values[-1]
