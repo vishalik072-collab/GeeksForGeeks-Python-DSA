@@ -1,0 +1,22 @@
+class Solution:
+    def evaluatePostfix(self, arr: list[str]) -> int:
+        # code here
+        stack=[]
+        for ch in arr:
+            if ch not in ['+', '-', '*', '/','^']:
+                stack.append(int(ch))
+            else:
+                b=stack.pop()
+                a=stack.pop()
+                if ch=="+":
+                    result=a+b
+                elif ch=="-":
+                    result=a-b
+                elif ch=="*":
+                    result=a*b
+                elif ch=="/":
+                    result=a//b
+                elif ch=="^":
+                    result=a**b
+                stack.append(result)
+        return stack[-1]
