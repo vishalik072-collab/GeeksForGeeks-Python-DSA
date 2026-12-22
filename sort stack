@@ -1,0 +1,13 @@
+class Solution:
+    def sortStack(self, stack):
+        temp = []
+
+        while stack:
+
+            x = stack.pop()
+
+            while temp and temp[-1] > x:
+                stack.append(temp.pop())
+
+            temp.append(x)
+        stack[:] = temp
