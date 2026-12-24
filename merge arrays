@@ -1,0 +1,9 @@
+class Solution:
+    def mergeArrays(self, a, b):
+        # code here
+        n = len(a)
+        m = len(b)
+        c=a+b
+        c.sort()
+        a[:]=c[:len(a)]
+        b[:]=c[len(a):]
