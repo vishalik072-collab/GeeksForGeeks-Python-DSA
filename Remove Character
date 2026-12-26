@@ -1,0 +1,8 @@
+class Solution:
+    def removeCharacter(self, s: str, c: str) -> str:
+        # code here
+        result=""
+        for i in s:
+            if i!=c:
+                result+=i
+        return result
