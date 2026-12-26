@@ -1,0 +1,13 @@
+class Solution:
+    def minSwaps(self, arr):
+        # code here
+        n=len(arr)
+        k=arr.count(1)
+        if k==0:
+            return -1
+        ones=sum(arr[:k])
+        maximum=ones
+        for i in range(k,n):
+            ones=ones+arr[i]-arr[i-k]
+            maximum=max(maximum,ones)
+        return k-maximum
