@@ -1,0 +1,18 @@
+class Solution:
+    def countDistinct(self, arr, k):
+        # code here
+        n=len(arr)
+        freq={}
+        result=[]
+        for i in range(k):
+            freq[arr[i]]=freq.get(arr[i],0)+1
+        result.append(len(freq))
+        for i in range(k,n):
+            old=arr[i-k]
+            freq[old]-=1
+            if freq[old]==0:
+                del freq[old]
+            new=arr[i]
+            freq[new]=freq.get(new,0)+1
+            result.append(len(freq))
+        return result
