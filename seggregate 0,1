@@ -1,0 +1,8 @@
+class Solution:
+    def segregate0and1(self, nums):
+        a=0
+        for i in range(len(nums)):
+            if arr[i]==0:
+                nums[i],nums[a]=nums[a],nums[i]
+                a+=1
+        return nums
