@@ -1,0 +1,13 @@
+class Solution:
+    def findMajority(self, nums):
+        # code here
+        freq={}
+        n=len(nums)
+        r=[]
+        for i in nums:
+            freq[i]=freq.get(i,0)+1
+        for k,v in freq.items():
+            if v>n//3:
+                r.append(k)
+            r.sort()
+        return r
