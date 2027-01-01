@@ -1,0 +1,12 @@
+class Solution:
+    def maxSubarraySum(self, nums: list[int]) -> int:
+        # Code here
+        maximum=nums[0]
+        cnt=0
+        for i in nums:
+            cnt+=i
+            if cnt>maximum:
+                maximum=cnt
+            if cnt<0:
+                cnt=0
+        return maximum
